@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<body>
+    <%- include('../partials/nav') %>
+    
+    <main>
+        <h1>New Listings</h1>
+        <form action="/listings" method="POST">
+            <label for="streetAddress">Street Address</label>
+            <input type="text" name="streetAddress" id="streetAddress" required>
+            <br>
+            <label for="city">City / Area</label>
+            <input type="text" name="city" id="city" required>
+            <br>
+            <label for="price">Price (BHD)</label>
+            <input type="number" name="price" id="price" min="0" step="0.001" required>
+            <br>
+            <label for="size">Size (m²)</label>
+            <input type="number" name="size" id="size" min="1" step="1" required>
+            <br>
+            <label for="image">Image URL (optional)</label>
+            <input type="text" name="image" id="image">
+
+            <button type="submit">Create Listing</button>
+        </form>
+    </main>
+</body>
+</html>
