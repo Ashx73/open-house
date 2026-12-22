@@ -31,7 +31,18 @@ const show = async (req,res) => {
     if (!foundListing) {
         return res.render('error.ejs', {message: 'Listing not found.'})
     }
-    res.render('listings/show.ejs', {listing: foundListing})
+
+    let userHasFavorited = false
+
+    if (req.session.user){
+    userHasFavorited = foundListing.favoritedByUsers.includes(req.session.user._id)
+}
+
+    res.render('listings/show.ejs', {
+    listing: foundListing,
+    userHasFavorited: userHasFavorited
+})
+
 }
 
 const edit = async (req,res)=> {
@@ -68,6 +79,28 @@ const deleteListing = async (req, res) => {
     res.redirect('/listings')
 }
 
+const favorite = async (req,res) => {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
+    foundListing.favoritedByUsers.addToSet(req.session.user._id)
+    await foundListing.save()
+
+        res.redirect (`/listings/${req.params.listingId}`)
+}
+
+const unfavorite = async (req, res) => {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
+    foundListing.favoritedByUsers.pull(req.session.user._id)
+    await foundListing.save()
+
+        res.redirect (`/listings/${req.params.listingId}`)
+}
+
 
 module.exports = {
     index,
@@ -77,4 +110,6 @@ module.exports = {
     edit,
     update,
     deleteListing,
+    favorite,
+    unfavorite,
 }
